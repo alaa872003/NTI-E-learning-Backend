@@ -2,11 +2,6 @@ import User from "../../../DB/models/user.model.js"
 import { createNotFoundError, createUnauthorizedError } from "../../../utils/APIErrors.js"
 import { comparePassword, hashPassword } from "../../../utils/password.utils.js"
 import { deleteFromCloudinary, uploadToCloudinary } from "../../../utils/upload.utils.js"
-
-
-
-
-
 export const getProfile = async ( userId ) =>{
 
     const user = await User.findById( userId ).select( "-password  -refreshToken" )
@@ -17,8 +12,6 @@ export const getProfile = async ( userId ) =>{
 
     return user
 }
-
-
 
 export const updateProfile =  async (userId , updatedDate ) =>{
 
@@ -38,9 +31,6 @@ export const updateProfile =  async (userId , updatedDate ) =>{
     return  user
 
 } 
-
-
-
 
 export const changePassword =  async ( userId ,  newPassword , currentPassword  ) =>{
 
@@ -68,7 +58,6 @@ export const changePassword =  async ( userId ,  newPassword , currentPassword  
 
 } 
 
-
 export const uploadAvatar = async ( userId  , file ) => {
     const user = await User.findById( userId ).select("-password")
 
@@ -95,10 +84,67 @@ export const uploadAvatar = async ( userId  , file ) => {
     return user
 };
 
+// Admin APIS
 
-export const  getAllUsers = async () => {
+export const getAllUsers = async (page = 1, limit = 10) => {
 
+  const skip = (page - 1) * limit;
+
+  const users = await User.find()
+    .select("-password -refreshToken")
+    .skip(skip)
+    .limit(limit);
+
+  const total = await User.countDocuments();
+
+  return {
+    users,
+    pagination: {
+      page,
+      limit,
+      total
+    }
+  };
 };
 
 
+export const getUserById = async (id) => {
 
+  const user = await User.findById(id)
+    .select("-password -refreshToken");
+
+  if (!user) {
+    throw createNotFoundError("user not found");
+  }
+
+  return user;
+};
+
+export const updateUserRole = async (id, role) => {
+
+  const user = await User.findByIdAndUpdate(
+    id,
+    { role },
+    { new: true }
+  ).select("-password -refreshToken");
+
+  if (!user) {
+    throw createNotFoundError("user not found");
+  }
+
+  return user;
+};
+
+
+export const deleteUser = async (id) => {
+
+  const user = await User.findByIdAndUpdate(
+    id,
+    { isActive: false}).select("-password -refreshToken");
+
+  if (!user) {
+    throw createNotFoundError("user not found");
+  }
+
+  return user;
+};

@@ -18,6 +18,7 @@ export const initializeEmailTransporter = () => {
 
 export const sendEmail = async (options) => {
   if (!transporter) initializeEmailTransporter();
+console.log("transformer created");
 
   const mailOptions = {
     from: config.EMAIL.FROM,

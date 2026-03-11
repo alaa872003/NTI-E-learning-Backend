@@ -2,7 +2,9 @@ import express from "express"
 import * as AuthController from "./auth.controller.js"
 import * as authValidation from "./validation/auth.validation.js"
 import { ValidationRequest } from './../../middlewares/validation.middleware.js';
+import {authentication} from './../../middlewares/authentication.middleware.js';
 import { authlimit } from "../../middlewares/ratelimit.middleware.js";
+
 const authRouter = express.Router()
 
 
@@ -16,6 +18,5 @@ authRouter.post('/forgot-password', AuthController.forgotPassword);
 
 authRouter.get('/reset-password/:token', AuthController.resetPassword);
 
-
-// authRouter.post('/logout',  authenticate , AuthController.logout);
+authRouter.post('/logout' , AuthController.logout);
 export default authRouter

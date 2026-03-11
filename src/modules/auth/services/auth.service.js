@@ -90,7 +90,7 @@ export const refreshAccessToken = async( refreshToken ) =>{
         throw createNotFoundError( "user not found" )
     }
 
-    console.log(User );
+    console.log(user );
     
     const ExistToken = user.refreshToken.some((rt) => rt.token === refreshToken && rt.expireAt > new Date())
 
@@ -169,5 +169,20 @@ export const resetPassword = async( token , newPassword  ) =>{
 
 }
 
+export const logoutUser = async (refreshToken) => {
+  if (!refreshToken)
+    throw createBadRequestError("token not found");
+
+  const user = await User.findOne({ "refreshToken.token": refreshToken });
+
+  if (!user) {
+    throw createUnauthorizedError("invalid refresh token");
+  }
+  user.refreshToken = user.refreshToken.filter(rt => rt.token !== refreshToken);
+
+  await user.save();
+
+  return true;
+};
 
 

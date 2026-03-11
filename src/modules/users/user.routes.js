@@ -19,7 +19,10 @@ userRouter.put('/profile/avatar',authentication
 
    
 // Admin only routes
-userRouter.get('/admin/all', authentication , authorization('admin'), UserController.getAllUsers);
+userRouter.get('/admin/all' ,authentication , authorization("admin") ,  UserController.getAllUsers);
+userRouter.get('/admin/:id' ,authentication , authorization("admin") ,  UserController.getUserById);
+userRouter.put('/admin/:id/role',authentication , authorization("admin") ,  UserController.updateRole);
+userRouter.delete('/admin/:id/' ,authentication , authorization("admin"),  UserController.deleteUser);
 
 
 export default userRouter;   

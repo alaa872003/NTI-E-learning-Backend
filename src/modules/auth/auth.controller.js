@@ -12,7 +12,6 @@ export const register = asyncHandler( async ( req , res ) =>{
 })
 
 
-
 export const  login = asyncHandler(  async ( req , res ) =>{
 
    const {user ,tokens }  = await AuthService.loginUser( req.body.email , req.body.password )
@@ -69,6 +68,8 @@ export const resetPassword = asyncHandler(async (req, res) => {
 export const logout = asyncHandler(async (req, res) => {
   const refreshToken = req.headers.refreshtoken || req.cookies.refreshtoken;
 
+    await AuthService.logoutUser(refreshToken);
+      res.clearCookie("refreshtoken");
 
   res.json(
     successResponse(null, 'Logout successful')

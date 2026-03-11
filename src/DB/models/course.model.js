@@ -67,11 +67,11 @@ const courseSchema = new mongoose.Schema(
 );
 
 // Generate slug
-courseSchema.pre('save', function (next) {
+courseSchema.pre('save', function () {
   if (this.isModified('title')) {
     this.slug = slugify(this.title, { lower: true, strict: true });
   }
-  next();
+  // next();
 });
 
 const Course = mongoose.model('Course', courseSchema);

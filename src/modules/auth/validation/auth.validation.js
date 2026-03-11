@@ -6,10 +6,10 @@ export const  registerValidation  = Joi.object({
         lastName :Joi.string().trim().required() ,
         email : Joi.string().email().required() ,
         password : Joi.string()
-        .min(8)
-        .pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/) 
+        // .min(8)
+        // .pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/) 
         .required() ,
-        role : Joi.string().valid( "student" , "instructor").optional() ,
+        role : Joi.string().valid( "student" , "instructor","admin").optional() ,
 
     } ).required()
 })

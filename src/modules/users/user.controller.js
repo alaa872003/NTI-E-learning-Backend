@@ -35,13 +35,43 @@ export const uploadAvatar = asyncHandler(async (req, res) => {
 });
 
 
-
+// Admin APIS
 export const getAllUsers = asyncHandler(async (req, res) => {
 
   const result = await UserService.getAllUsers()
 
   res.json(
     successResponse(result.users, 'Users retrieved successfully', result.pagination)
+  );
+});
+
+export const getUserById = asyncHandler(async (req, res) => {
+
+  const user = await UserService.getUserById(req.params.id);
+
+  res.json(
+    successResponse(user, "User retrieved successfully")
+  );
+});
+
+export const updateRole = asyncHandler(async (req, res) => {
+
+  const user = await UserService.updateUserRole(
+    req.params.id,
+    req.body.role
+  );
+
+  res.json(
+    successResponse(user, "User role updated successfully")
+  );
+});
+
+export const deleteUser = asyncHandler(async (req, res) => {
+
+  const user = await UserService.deleteUser(req.params.id);
+
+  res.json(
+    successResponse(user, "User deleted successfully")
   );
 });
 
